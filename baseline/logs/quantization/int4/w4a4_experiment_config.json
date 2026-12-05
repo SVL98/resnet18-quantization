@@ -1,0 +1,20 @@
+{
+    "experiment": "W4A4_Simulated_PTQ",
+    "seed": 42,
+    "num_classes": 200,
+    "batch_size": 128,
+    "num_workers": 4,
+    "calibration_images": 1000,
+    "calibration_images_per_class": 5,
+    "weight_bits": 4,
+    "activation_bits": 4,
+    "quant_min": -7,
+    "quant_max": 7,
+    "weight_quantization": "symmetric_per_channel",
+    "activation_quantization": "symmetric_per_tensor",
+    "activation_calibration": "MinMax",
+    "dataset_path": "./data/tiny-imagenet-200",
+    "checkpoint_path": "checkpoints/baseline/small_stem_resnet18_150/best_resnet18.pth",
+    "output_dir": "results/individual/int4",
+    "log_dir": "logs/quantization/int4"
+}

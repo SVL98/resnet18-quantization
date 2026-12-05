@@ -1,0 +1,2 @@
+loss,top1_accuracy,top5_accuracy,evaluation_time,top1_accuracy_drop,top5_accuracy_drop
+9.27485446624756,1.72,5.9,5.9980995655059814,61.57,77.27

@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Model checkpoints
+*.pth
+*.pt
+*.ckpt
+
+# Datasets
+data/
+*.JPEG
+*.jpg
+*.jpeg
+
+# Generated files
+.DS_Store
+*.log
+.ipynb_checkpoints/
+
+# Experiment backups
+*.backup
+*.bak

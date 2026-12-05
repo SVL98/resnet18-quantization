@@ -1,0 +1,2 @@
+experiment,architecture,fp32_top1,fp32_top5,fp32_loss,qat_best_epoch,qat_best_top1,int8_qat_top1,int8_qat_top5,int8_qat_loss,top1_degradation_pp,top5_degradation_pp,qat_checkpoint_size_mb,int8_state_dict_size_mb,int8_full_model_size_mb,training_time_hours,quantized_operator_references
+INT8 QAT,ResNet18SmallStem,63.3,83.16,1.8037685066223144,13,63.27,62.99,83.21,1.752127719116211,0.30999999999999517,-0.04999999999999716,43.26149654388428,10.87827205657959,10.88089656829834,0.27549445668856304,8

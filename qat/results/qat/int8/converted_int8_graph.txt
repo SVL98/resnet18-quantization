@@ -1,0 +1,54 @@
+graph():
+    %x : [num_users=1] = placeholder[target=x]
+    %conv1_input_scale_0 : [num_users=1] = get_attr[target=conv1_input_scale_0]
+    %conv1_input_zero_point_0 : [num_users=1] = get_attr[target=conv1_input_zero_point_0]
+    %quantize_per_tensor : [num_users=1] = call_function[target=torch.quantize_per_tensor](args = (%x, %conv1_input_scale_0, %conv1_input_zero_point_0, torch.quint8), kwargs = {})
+    %conv1 : [num_users=2] = call_module[target=conv1](args = (%quantize_per_tensor,), kwargs = {})
+    %layer1_0_conv1 : [num_users=1] = call_module[target=layer1.0.conv1](args = (%conv1,), kwargs = {})
+    %layer1_0_conv2 : [num_users=1] = call_module[target=layer1.0.conv2](args = (%layer1_0_conv1,), kwargs = {})
+    %layer1_0_relu_scale_0 : [num_users=1] = get_attr[target=layer1_0_relu_scale_0]
+    %layer1_0_relu_zero_point_0 : [num_users=1] = get_attr[target=layer1_0_relu_zero_point_0]
+    %add_relu : [num_users=2] = call_function[target=torch.ops.quantized.add_relu](args = (%layer1_0_conv2, %conv1, %layer1_0_relu_scale_0, %layer1_0_relu_zero_point_0), kwargs = {})
+    %layer1_1_conv1 : [num_users=1] = call_module[target=layer1.1.conv1](args = (%add_relu,), kwargs = {})
+    %layer1_1_conv2 : [num_users=1] = call_module[target=layer1.1.conv2](args = (%layer1_1_conv1,), kwargs = {})
+    %layer1_1_relu_scale_0 : [num_users=1] = get_attr[target=layer1_1_relu_scale_0]
+    %layer1_1_relu_zero_point_0 : [num_users=1] = get_attr[target=layer1_1_relu_zero_point_0]
+    %add_relu_1 : [num_users=2] = call_function[target=torch.ops.quantized.add_relu](args = (%layer1_1_conv2, %add_relu, %layer1_1_relu_scale_0, %layer1_1_relu_zero_point_0), kwargs = {})
+    %layer2_0_shortcut_0 : [num_users=1] = call_module[target=layer2.0.shortcut.0](args = (%add_relu_1,), kwargs = {})
+    %layer2_0_conv1 : [num_users=1] = call_module[target=layer2.0.conv1](args = (%add_relu_1,), kwargs = {})
+    %layer2_0_conv2 : [num_users=1] = call_module[target=layer2.0.conv2](args = (%layer2_0_conv1,), kwargs = {})
+    %layer2_0_relu_scale_0 : [num_users=1] = get_attr[target=layer2_0_relu_scale_0]
+    %layer2_0_relu_zero_point_0 : [num_users=1] = get_attr[target=layer2_0_relu_zero_point_0]
+    %add_relu_2 : [num_users=2] = call_function[target=torch.ops.quantized.add_relu](args = (%layer2_0_conv2, %layer2_0_shortcut_0, %layer2_0_relu_scale_0, %layer2_0_relu_zero_point_0), kwargs = {})
+    %layer2_1_conv1 : [num_users=1] = call_module[target=layer2.1.conv1](args = (%add_relu_2,), kwargs = {})
+    %layer2_1_conv2 : [num_users=1] = call_module[target=layer2.1.conv2](args = (%layer2_1_conv1,), kwargs = {})
+    %layer2_1_relu_scale_0 : [num_users=1] = get_attr[target=layer2_1_relu_scale_0]
+    %layer2_1_relu_zero_point_0 : [num_users=1] = get_attr[target=layer2_1_relu_zero_point_0]
+    %add_relu_3 : [num_users=2] = call_function[target=torch.ops.quantized.add_relu](args = (%layer2_1_conv2, %add_relu_2, %layer2_1_relu_scale_0, %layer2_1_relu_zero_point_0), kwargs = {})
+    %layer3_0_shortcut_0 : [num_users=1] = call_module[target=layer3.0.shortcut.0](args = (%add_relu_3,), kwargs = {})
+    %layer3_0_conv1 : [num_users=1] = call_module[target=layer3.0.conv1](args = (%add_relu_3,), kwargs = {})
+    %layer3_0_conv2 : [num_users=1] = call_module[target=layer3.0.conv2](args = (%layer3_0_conv1,), kwargs = {})
+    %layer3_0_relu_scale_0 : [num_users=1] = get_attr[target=layer3_0_relu_scale_0]
+    %layer3_0_relu_zero_point_0 : [num_users=1] = get_attr[target=layer3_0_relu_zero_point_0]
+    %add_relu_4 : [num_users=2] = call_function[target=torch.ops.quantized.add_relu](args = (%layer3_0_conv2, %layer3_0_shortcut_0, %layer3_0_relu_scale_0, %layer3_0_relu_zero_point_0), kwargs = {})
+    %layer3_1_conv1 : [num_users=1] = call_module[target=layer3.1.conv1](args = (%add_relu_4,), kwargs = {})
+    %layer3_1_conv2 : [num_users=1] = call_module[target=layer3.1.conv2](args = (%layer3_1_conv1,), kwargs = {})
+    %layer3_1_relu_scale_0 : [num_users=1] = get_attr[target=layer3_1_relu_scale_0]
+    %layer3_1_relu_zero_point_0 : [num_users=1] = get_attr[target=layer3_1_relu_zero_point_0]
+    %add_relu_5 : [num_users=2] = call_function[target=torch.ops.quantized.add_relu](args = (%layer3_1_conv2, %add_relu_4, %layer3_1_relu_scale_0, %layer3_1_relu_zero_point_0), kwargs = {})
+    %layer4_0_shortcut_0 : [num_users=1] = call_module[target=layer4.0.shortcut.0](args = (%add_relu_5,), kwargs = {})
+    %layer4_0_conv1 : [num_users=1] = call_module[target=layer4.0.conv1](args = (%add_relu_5,), kwargs = {})
+    %layer4_0_conv2 : [num_users=1] = call_module[target=layer4.0.conv2](args = (%layer4_0_conv1,), kwargs = {})
+    %layer4_0_relu_scale_0 : [num_users=1] = get_attr[target=layer4_0_relu_scale_0]
+    %layer4_0_relu_zero_point_0 : [num_users=1] = get_attr[target=layer4_0_relu_zero_point_0]
+    %add_relu_6 : [num_users=2] = call_function[target=torch.ops.quantized.add_relu](args = (%layer4_0_conv2, %layer4_0_shortcut_0, %layer4_0_relu_scale_0, %layer4_0_relu_zero_point_0), kwargs = {})
+    %layer4_1_conv1 : [num_users=1] = call_module[target=layer4.1.conv1](args = (%add_relu_6,), kwargs = {})
+    %layer4_1_conv2 : [num_users=1] = call_module[target=layer4.1.conv2](args = (%layer4_1_conv1,), kwargs = {})
+    %layer4_1_relu_scale_0 : [num_users=1] = get_attr[target=layer4_1_relu_scale_0]
+    %layer4_1_relu_zero_point_0 : [num_users=1] = get_attr[target=layer4_1_relu_zero_point_0]
+    %add_relu_7 : [num_users=1] = call_function[target=torch.ops.quantized.add_relu](args = (%layer4_1_conv2, %add_relu_6, %layer4_1_relu_scale_0, %layer4_1_relu_zero_point_0), kwargs = {})
+    %avgpool : [num_users=1] = call_module[target=avgpool](args = (%add_relu_7,), kwargs = {})
+    %flatten : [num_users=1] = call_function[target=torch.flatten](args = (%avgpool, 1), kwargs = {})
+    %fc : [num_users=1] = call_module[target=fc](args = (%flatten,), kwargs = {})
+    %dequantize_31 : [num_users=1] = call_method[target=dequantize](args = (%fc,), kwargs = {})
+    return dequantize_31

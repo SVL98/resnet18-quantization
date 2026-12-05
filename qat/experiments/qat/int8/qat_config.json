@@ -1,0 +1,19 @@
+{
+    "experiment": "INT8 QAT",
+    "architecture": "ResNet18SmallStem",
+    "dataset": "Tiny ImageNet-200",
+    "image_size": 64,
+    "num_classes": 200,
+    "epochs": 20,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "num_workers": 4,
+    "scheduler": "CosineAnnealingLR",
+    "backend": "x86",
+    "weight_quantization": "INT8 symmetric per-channel",
+    "activation_quantization": "INT8 per-tensor affine",
+    "observer_freeze_epoch": 15,
+    "seed": 42
+}

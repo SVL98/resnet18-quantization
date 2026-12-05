@@ -1,0 +1,12 @@
+W4A4 SIMULATED PTQ EXPERIMENT
+=======================================================
+
+FP32 Top-1: 63.29%
+W4A4 Top-1: 32.48%
+Top-1 accuracy drop: 30.81 pp
+FP32 Top-5: 83.17%
+W4A4 Top-5: 55.53%
+Top-5 accuracy drop: 27.64 pp
+Calibration time: 3.12 seconds
+
+Note: This is fake quantization simulation, not native INT4 inference.

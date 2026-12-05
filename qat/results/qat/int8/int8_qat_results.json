@@ -1,0 +1,19 @@
+{
+    "experiment": "INT8 QAT",
+    "architecture": "ResNet18SmallStem",
+    "fp32_top1": 63.3,
+    "fp32_top5": 83.16,
+    "fp32_loss": 1.8037685066223144,
+    "qat_best_epoch": 13,
+    "qat_best_top1": 63.27,
+    "int8_qat_top1": 62.99,
+    "int8_qat_top5": 83.21,
+    "int8_qat_loss": 1.752127719116211,
+    "top1_degradation_pp": 0.30999999999999517,
+    "top5_degradation_pp": -0.04999999999999716,
+    "qat_checkpoint_size_mb": 43.26149654388428,
+    "int8_state_dict_size_mb": 10.87827205657959,
+    "int8_full_model_size_mb": 10.88089656829834,
+    "training_time_hours": 0.27549445668856304,
+    "quantized_operator_references": 8
+}

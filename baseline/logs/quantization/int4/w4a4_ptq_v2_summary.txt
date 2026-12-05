@@ -1,0 +1,13 @@
+W4A4 POST-TRAINING QUANTIZATION
+=======================================================
+
+FP32 Top-1: 63.29%
+W4A4 Top-1: 32.51%
+Top-1 drop: 30.78 pp
+FP32 Top-5: 83.17%
+W4A4 Top-5: 55.53%
+Top-5 drop: 27.64 pp
+Calibration time: 7.92 seconds
+
+This experiment uses offline weight quantization and calibrated activation QDQ simulation.
+It does not implement native integer arithmetic.

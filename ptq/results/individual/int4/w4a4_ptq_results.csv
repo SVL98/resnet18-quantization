@@ -1,0 +1,3 @@
+precision,loss,top1_accuracy,top5_accuracy,evaluation_time_seconds,total_samples,top1_accuracy_drop_pp,top5_accuracy_drop_pp
+FP32,1.8037819940567017,63.29,83.17,62.5111768245697,10000,0.0,0.0
+W4A4,5.260222434997559,32.48,55.53,57.44698929786682,10000,30.810000000000002,27.64

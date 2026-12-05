@@ -1,0 +1,5 @@
+model,precision,epochs,top1_accuracy,top5_accuracy,model_storage_mib,checkpoint_storage_mib,quantization
+Original ResNet18,FP32,100,46.89,70.56,43.03,86.09,None
+Original ResNet18,FP32,150,47.61,70.99,43.06,86.15,None
+Small-stem ResNet18,FP32,150,63.31,83.16,43.03,86.09,None
+Small-stem ResNet18,W8A8,150,62.88,82.98,10.88,,Static PTQ

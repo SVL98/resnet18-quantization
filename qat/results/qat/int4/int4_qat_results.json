@@ -1,0 +1,37 @@
+{
+    "experiment": "INT4 QAT fake quantization",
+    "architecture": "ResNet18SmallStem",
+    "dataset": "Tiny ImageNet-200",
+    "fp32_checkpoint_epoch": 149,
+    "fp32_checkpoint_sha256": "192f6e221ced3920b8ad66214b8dd183079b7459d7e4c34ba96ae5892633d88d",
+    "best_epoch": 14,
+    "best_validation_top1": 57.06,
+    "fp32_loss": 1.8037756023406983,
+    "fp32_top1": 63.31,
+    "fp32_top5": 83.16,
+    "int_qat_loss": 2.1795610290527345,
+    "int_qat_top1": 56.58,
+    "int_qat_top5": 78.42,
+    "top1_degradation_percentage_points": 6.730000000000004,
+    "top5_degradation_percentage_points": 4.739999999999995,
+    "repeat_top1_difference_percentage_points": 1.7199999999999989,
+    "repeat_top5_difference_percentage_points": 1.5100000000000051,
+    "best_to_final_top1_difference_percentage_points": 0.480000000000004,
+    "total_training_time_hours": 0.46519489056534236,
+    "weight_bits": 4,
+    "weight_range": [
+        -7,
+        7
+    ],
+    "activation_bits": 4,
+    "activation_range": [
+        0,
+        15
+    ],
+    "weight_qscheme": "per_channel_symmetric",
+    "activation_qscheme": "per_tensor_affine",
+    "execution_type": "FP32 operators with low-bit fake quantization",
+    "native_low_bit_execution": false,
+    "repeated_evaluation_consistent": false,
+    "best_checkpoint_reproduced": false
+}
