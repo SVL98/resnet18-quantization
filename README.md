@@ -221,12 +221,14 @@ experiments on Tiny ImageNet-200. Repository cleanup and documentation
 do not alter the original training methodology, hyperparameters or
 recorded results.
 
+
 ## Citation
 
-If you use this implementation in academic work, cite the repository and
-the relevant original papers for ResNet, quantization and Tiny ImageNet.
-Add the exact bibliographic entries and repository URL here when the
-public repository is created.
+If you use this implementation in your research or academic work, please cite this repository and acknowledge the original publications relevant to the ResNet architecture, quantization methods, and Tiny ImageNet dataset.
+
+Repository: https://github.com/SVL98/resnet18-quantization
+
+The relevant references should be cited according to the specific methods and datasets used in your work..
 
 ## Detailed experimental results
 
